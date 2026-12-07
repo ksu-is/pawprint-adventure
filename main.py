@@ -31,21 +31,30 @@ def start_game():
         ).strip().lower()
         if action.startswith("go "):
             destination = action[3:].strip()
-
             if destination in locations[current_location]["connections"]:
-                current_location = destination
-                print(locations[current_location]["description"])
+                if destination == "park" and not dog_distracted:
+                    print("The dog blocks your way. Find the treat and use it first.")
+                else:
+                    current_location = destination
+                    print(locations[current_location]["description"])
             else:
                 print("You can't go there from here.")
 
         elif action == "look":
-            if dog_distracted:
-                print("The dog is distracted. The paw prints lead down the path.")
-            elif treat_available:
-                print("Paw prints lead outside. A dog blocks the path, and you see a treat on the floor.")
-            else:
-                print("Paw prints lead outside, but the dog is still blocking the path.")
+            print(locations[current_location]["description"])
 
+            if current_location == "home":
+                print("Paw prints lead toward the yard.")
+            elif current_location == "yard":
+                if dog_distracted:
+                    print("The dog is distracted, and the path is clear.")
+                elif treat_available:
+                    print("A dog blocks the path. You see a treat on the ground.")
+                else:
+                    print("The dog is still blocking the path.")
+
+            elif current_location == "park":
+                print("You see paw prints near a tree.")
         elif action in ("take treat", "get treat"):
             if treat_available:
                 inventory.append("treat")
