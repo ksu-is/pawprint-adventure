@@ -5,17 +5,40 @@ def start_game():
     player_name = input("What is your name? ")
     print(f"Good luck, {player_name}!")
     print("You begin at home.")
-
+    locations = {
+        "home": {
+            "description": "You are at home. Paw prints lead toward the yard.",
+            "connections": ["yard"],
+        },
+        "yard": {
+            "description": "You are in the yard. Paw prints lead back home and toward the park.",
+            "connections": ["home", "park"],
+        },
+        "park": {
+            "description": "You are at the park. You see paw prints near a tree.",
+            "connections": ["yard"],
+        },
+    }
+    current_location = "home"
+    
     inventory = []
     treat_available = True
     dog_distracted = False
 
     while True:
         action = input(
-            "Type look, take treat, use treat, inventory, or quit: "
+            "Type look, go <place>, take treat, use treat, inventory, or quit: "
         ).strip().lower()
+        if action.startswith("go "):
+            destination = action[3:].strip()
 
-        if action == "look":
+            if destination in locations[current_location]["connections"]:
+                current_location = destination
+                print(locations[current_location]["description"])
+            else:
+                print("You can't go there from here.")
+
+        elif action == "look":
             if dog_distracted:
                 print("The dog is distracted. The paw prints lead down the path.")
             elif treat_available:
