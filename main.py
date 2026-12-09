@@ -36,22 +36,24 @@ def start_game():
     inventory = []
     treat_available = True
     dog_distracted = False
+    park_riddle_solved = False
 
     while True:
         action = input(
-            "Type look, go <place>, take treat, use treat, inventory, or quit: "
+            "Type look, go <place>, answer <response>, take treat, use treat, inventory, or quit: "
         ).strip().lower()
         if action.startswith("go "):
             destination = action[3:].strip()
             if destination in locations[current_location]["connections"]:
                 if destination == "park" and not dog_distracted:
                     print("The dog blocks your way. Find the treat and use it first.")
+                elif destination == "school" and not park_riddle_solved:
+                    print("Answer the person's riddle in the park first.")
                 else:
                     current_location = destination
                     print(locations[current_location]["description"])
             else:
                 print("You can't go there from here.")
-
         elif action == "look":
             print(locations[current_location]["description"])
 
@@ -67,6 +69,18 @@ def start_game():
 
             elif current_location == "park":
                 print("You see paw prints near a tree.")
+                print("A person asks: What animal says meow?")
+        elif action.startswith("answer "):
+            answer = action[7:].strip().lower()
+
+            if current_location == "park":
+                if answer == "cat":
+                    park_riddle_solved = True
+                    print("Correct! The person lets you go to the school.")
+                else:
+                    print("That's not right. Try again!")
+            else:
+                print("There isn't a riddle to answer here.")
         elif action in ("take treat", "get treat"):
             if treat_available:
                 inventory.append("treat")
