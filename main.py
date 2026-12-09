@@ -11,12 +11,24 @@ def start_game():
             "connections": ["yard"],
         },
         "yard": {
-            "description": "You are in the yard. Paw prints lead back home and toward the park.",
+            "description": "You are in the yard. A dog blocks the path to the park.",
             "connections": ["home", "park"],
         },
         "park": {
-            "description": "You are at the park. You see paw prints near a tree.",
-            "connections": ["yard"],
+            "description": "You are at the park. A person is waiting near the path to school.",
+            "connections": ["yard", "school"],
+        },
+        "school": {
+            "description": "You are at school. A teacher is waiting near the exit to the mall.",
+            "connections": ["park", "mall"],
+        },
+        "mall": {
+            "description": "You are at the mall. A security guard points toward the outside exit.",
+            "connections": ["school", "outside"],
+        },
+        "outside": {
+            "description": "You found the lost pet! Reunited at last!",
+            "connections": ["mall"],
         },
     }
     current_location = "home"
