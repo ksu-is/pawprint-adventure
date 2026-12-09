@@ -37,6 +37,8 @@ def start_game():
     treat_available = True
     dog_distracted = False
     park_riddle_solved = False
+    school_riddle_solved = False
+    mall_riddle_solved = False
 
     while True:
         action = input(
@@ -49,9 +51,17 @@ def start_game():
                     print("The dog blocks your way. Find the treat and use it first.")
                 elif destination == "school" and not park_riddle_solved:
                     print("Answer the person's riddle in the park first.")
+                elif destination == "mall" and not school_riddle_solved:
+                    print("Answer the teacher's riddle at school first.")
+                elif destination == "outside" and not mall_riddle_solved:
+                    print("Answer the security guard's riddle at the mall first.")
                 else:
                     current_location = destination
                     print(locations[current_location]["description"])
+
+                    if current_location == "outside":
+                        print("Thanks for helping the lost pet get home!")
+                        break
             else:
                 print("You can't go there from here.")
         elif action == "look":
@@ -70,6 +80,11 @@ def start_game():
             elif current_location == "park":
                 print("You see paw prints near a tree.")
                 print("A person asks: What animal says meow?")
+            elif current_location == "school":
+                print("The teacher asks: What animal barks?")
+
+            elif current_location == "mall":
+                print("The security guard asks: What animal has a long neck and spots?")
         elif action.startswith("answer "):
             answer = action[7:].strip().lower()
 
@@ -79,6 +94,21 @@ def start_game():
                     print("Correct! The person lets you go to the school.")
                 else:
                     print("That's not right. Try again!")
+
+            elif current_location == "school":
+                if answer == "dog":
+                    school_riddle_solved = True
+                    print("Correct! The teacher lets you go to the mall.")
+                else:
+                    print("That's not right. Try again!")
+
+            elif current_location == "mall":
+                if answer == "giraffe":
+                    mall_riddle_solved = True
+                    print("Correct! The guard points you outside.")
+                else:
+                    print("That's not right. Try again!")
+
             else:
                 print("There isn't a riddle to answer here.")
         elif action in ("take treat", "get treat"):
